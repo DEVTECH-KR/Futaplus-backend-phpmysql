@@ -1,0 +1,131 @@
+// Creqte an account
+// POST http://localhost/Backend/api/register
+{
+    "email": "admin@example.com",
+    "password": "admin123",
+    "first_name": "Admin",
+    "last_name": "User",
+    "address": "123 Admin St",
+    "phone": "123456789"
+}
+
+// Login
+// POST http://localhost/Backend/api/login
+{
+    "email": "admin@example.com",
+    "password": "admin123"
+}
+
+// Update personal info
+// PUT http://localhost/Backend/api/update-personal
+{
+    "id": 1,
+    "first_name": "Admin",
+    "last_name": "User",
+    "address": "123 Admin St",
+    "phone": "123456789"
+}
+
+// Update preferences
+// PUT http://localhost/Backend/api/update-preferences
+{
+    "id": 1,
+    "preferences": {
+        "language": "en",
+        "notifications": true
+    }
+}
+
+// Change password
+// PUT http://localhost/Backend/api/change-password
+{
+    "id": 1,
+    "old_password": "admin123",
+    "new_password": "admin1234"
+}
+
+// Toggle block
+// PUT http://localhost/Backend/api/toggle-block
+{
+    "id": 1,
+    "is_blocked": true
+}
+
+// Change role
+// PUT http://localhost/Backend/api/change-role
+{
+    "id": 1,
+    "role": "admin"
+}
+
+// Get all users
+// GET http://localhost/Backend/api/users
+
+// Get user
+// GET http://localhost/Backend/api/user/1
+
+// Delete user
+// DELETE http://localhost/Backend/api/user/1
+
+// Logout
+// POST http://localhost/Backend/api/logout
+
+// Refresh token
+// POST http://localhost/Backend/api/refresh-token
+
+// Verify token
+// POST http://localhost/Backend/api/verify-token
+
+// Services table
+// GET http://localhost/Backend/api/services
+{
+    "id": 1,
+    "name": "Regideqo",
+    "description": "Desription....",
+    "category": "Regideso",
+    "price": "5000",
+    "image": "image.jpg",
+    "slug": "regideso",
+    "created_at": "2025-10-06 10:39:58"
+}
+
+// Payments table
+// GET http://localhost/Backend/api/payments
+{
+    "id": 1,
+    "service_id": 1,
+    "user_id": 1,
+    "invoice_number": "INV-123456789",
+    "amount": "123456789",
+    "payment_method": "Orange Money",
+    "phone_number": "123456789",
+    "pin": "1234",
+    "status": "paid",
+    "created_at": "2025-10-06 10:39:58"
+}
+
+// Invoices table
+// GET http://localhost/Backend/api/invoices
+{
+    "id": 1,
+    "service_id": 1,
+    "user_id": 1,
+    "meter_number": "INV-123456789",
+    "month": "Janvier 2025",
+    "amount": "250",
+    "status": "paid"
+}
+
+{
+    "service_id": 4,
+    "invoice_numbers": [11],
+    "payment_method": "Lumicash",
+    "phone_number": "1234567890",
+    "pin": "1234",
+    "user_id": 6
+}
+
+{
+    "email": "alain@example.com",
+    "password" : "pass123"
+}

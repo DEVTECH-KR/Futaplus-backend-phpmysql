@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reçu #{id}</title>
+</head>
+<body style="margin: 0; padding: 0; font-family: Arial, sans-serif; background-color: #f4f4f4;">
+    <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="background-color: #f4f4f4; padding: 20px;">
+        <tr>
+            <td align="center">
+                <table role="presentation" width="100%" style="max-width: 600px; background-color: #ffffff; border-radius: 10px; overflow: hidden; box-shadow: 0 4px 8px rgba(0,0,0,0.1);">
+                    <!-- Header -->
+                    <tr>
+                        <td style="background: linear-gradient(to bottom, #0A2647, #113b68); padding: 20px; text-align: center;">
+                            <h1 style="color: #f97316; font-size: 24px; margin: 0;">FuTa+</h1>
+                            <p style="color: #ffffff; font-size: 16px; margin: 10px 0;">Reçu de Paiement #{id}</p>
+                        </td>
+                    </tr>
+                    <!-- Content -->
+                    <tr>
+                        <td style="padding: 30px;">
+                            <h2 style="color: #333333; font-size: 20px; margin-top: 0;">Bonjour {first_name} {last_name},</h2>
+                            <p style="color: #555555; font-size: 16px; line-height: 1.5;">
+                                Merci pour votre paiement. Voici les détails de votre transaction :
+                            </p>
+                            <table role="presentation" width="100%" style="border-collapse: collapse; margin: 20px 0;">
+                                <tr>
+                                    <td style="padding: 8px; border: 1px solid #ddd; background-color: #f2f2f2; font-weight: bold;">Adresse</td>
+                                    <td style="padding: 8px; border: 1px solid #ddd;">{address}</td>
+                                </tr>
+                                <tr>
+                                    <td style="padding: 8px; border: 1px solid #ddd; background-color: #f2f2f2; font-weight: bold;">Téléphone</td>
+                                    <td style="padding: 8px; border: 1px solid #ddd;">{phone}</td>
+                                </tr>
+                                <tr>
+                                    <td style="padding: 8px; border: 1px solid #ddd; background-color: #f2f2f2; font-weight: bold;">Service</td>
+                                    <td style="padding: 8px; border: 1px solid #ddd;">{service_name}</td>
+                                </tr>
+                                <div>
+                                    {invoice_numbers}
+                                    {token_section}
+                                </div>
+                                
+                                <tr>
+                                    <td style="padding: 8px; border: 1px solid #ddd; background-color: #f2f2f2; font-weight: bold;">Montant</td>
+                                    <td style="padding: 8px; border: 1px solid #ddd;">{amount} BIF</td>
+                                </tr>
+                                <tr>
+                                    <td style="padding: 8px; border: 1px solid #ddd; background-color: #f2f2f2; font-weight: bold;">Méthode</td>
+                                    <td style="padding: 8px; border: 1px solid #ddd;">{payment_method}</td>
+                                </tr>
+                                <tr>
+                                    <td style="padding: 8px; border: 1px solid #ddd; background-color: #f2f2f2; font-weight: bold;">Date</td>
+                                    <td style="padding: 8px; border: 1px solid #ddd;">{created_at}</td>
+                                </tr>
+                                <tr>
+                                    <td style="padding: 8px; border: 1px solid #ddd; background-color: #f2f2f2; font-weight: bold;">Statut</td>
+                                    <td style="padding: 8px; border: 1px solid #ddd;">{status}</td>
+                                </tr>
+                            </table>
+                            <p></p>
+                            <p style="color: #555555; font-size: 16px; line-height: 1.5;">
+                                Conservez ce reçu pour vos archives.
+                            </p>
+                            <p style="color: #555555; font-size: 16px; line-height: 1.5;">
+                                Merci,<br>
+                                L'équipe FuTa+
+                            </p>
+                        </td>
+                    </tr>
+                    <!-- Footer -->
+                    <tr>
+                        <td style="background-color: #f4f4f4; text-align: center; padding: 20px; color: #777777; font-size: 14px;">
+                            <p style="margin: 0;">© 2025 FuTa+. Tous droits réservés.</p>
+                            <p style="margin: 5px 0;">Support : <a href="mailto:support@futa.com" style="color: #f97316; text-decoration: none;">support@futa.com</a></p>
+                        </td>
+                    </tr>
+                </table>
+            </td>
+        </tr>
+    </table>
+</body>
+</html>

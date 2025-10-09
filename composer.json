@@ -1,0 +1,20 @@
+{
+    "name": "jsi/backend",
+    "type": "project",
+    "require": {
+        "slim/slim": "^4.15",
+        "zircote/swagger-php": "^5.4",
+        "vlucas/phpdotenv": "^5.6",
+        "nyholm/psr7": "^1.8",
+        "firebase/php-jwt": "^6.11",
+        "phpmailer/phpmailer": "^6.11"
+    },
+    "autoload": {
+        "psr-4": {
+            "App\\": "src/"
+        }
+    },
+    "scripts": {
+        "swagger": "php vendor/zircote/swagger-php/bin/openapi src/swagger.php src/controllers --output swagger.json"
+    }
+}

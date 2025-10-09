@@ -1,0 +1,12 @@
+RewriteEngine On
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^ index.php [QSA,L]
+
+# Passer l'en-tête Authorization à PHP
+RewriteCond %{HTTP:Authorization} ^(.*)
+RewriteRule .* - [e=HTTP_AUTHORIZATION:%1]
+
+# Autoriser l'accès direct aux fichiers dans /uploads
+RewriteCond %{REQUEST_URI} ^/uploads [NC]
+RewriteRule ^ - [L]
