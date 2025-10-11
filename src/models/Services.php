@@ -121,15 +121,20 @@ class Services {
             return ['error' => 'Service name already exists'];
         }
 
+        $plansJson = null;
+    if (!empty($data['plans']) && is_array($data['plans'])) {
+        $plansJson = json_encode($data['plans']);
+    }
+    
         $stmt = $this->db->prepare("INSERT INTO services (name, description, category, image, slug, type, plans) VALUES (?, ?, ?, ?, ?, ?, ?)");
         $stmt->execute([
             $data['name'],
             $data['description'],
             $data['category'] ?? null,
             $data['image'] ?? null,
-            $data['slug'] ?? null,
+            $data['slug'] ?? $this->generateSlug($data['name']),
             $data['type'] ?? 'postpaid',
-            !empty($data['plans']) ? json_encode($data['plans']) : null
+            $plansJson
         ]);
         return ['success' => 'Service created', 'id' => $this->db->lastInsertId()];
     }
@@ -147,9 +152,16 @@ class Services {
             return ['error' => implode(', ', $errors)];
         }
 
+        
+
         if ($this->serviceNameExists($data['name'], $id)) {
             http_response_code(400);
             return ['error' => 'Service name already exists'];
+        }
+
+        $plansJson = null;
+        if (!empty($data['plans']) && is_array($data['plans'])) {
+            $plansJson = json_encode($data['plans']);
         }
 
         $stmt = $this->db->prepare("UPDATE services SET name = ?, description = ?, category = ?, image = ?, slug = ?, type = ?, plans = ? WHERE id = ?");
@@ -158,9 +170,9 @@ class Services {
             $data['description'],
             $data['category'] ?? null,
             $data['image'] ?? null,
-            $data['slug'] ?? null,
+            $data['slug'] ?? $this->generateSlug($data['name']),
             $data['type'] ?? 'postpaid',
-            !empty($data['plans']) ? json_encode($data['plans']) : null,
+            $plansJson,
             $id
         ]);
         return ['success' => 'Service updated'];
@@ -246,6 +258,36 @@ class Services {
         return $invoices;
     }
 
+    public function getAllInvoicesForAdmin() {
+        $stmt = $this->db->prepare("
+            SELECT 
+                i.id, 
+                i.month, 
+                i.amount, 
+                i.status, 
+                i.meter_number, 
+                i.payment_id, 
+                i.created_at,
+                s.name AS service, 
+                s.slug AS service_slug,
+                u.first_name,
+                u.last_name,
+                u.email
+            FROM invoices i
+            JOIN services s ON i.service_id = s.id
+            JOIN users u ON i.user_id = u.id
+            ORDER BY i.created_at DESC
+        ");
+        $stmt->execute();
+        $invoices = $stmt->fetchAll(PDO::FETCH_ASSOC);
+        
+        // S'assurer que les montants sont bien des nombres
+        foreach ($invoices as &$invoice) {
+            $invoice['amount'] = floatval($invoice['amount']);
+        }
+        
+        return $invoices;
+    }
 
     // Générer PDF pour une facture (unpaid invoice)
     public function generateInvoicePdf($id, $userId) {
@@ -326,4 +368,190 @@ class Services {
         
         return $invoices;
     }
+
+    // Metter management
+    // Dans Services.php - Ajouter cette méthode
+    public function getMeters($serviceSlug = null) {
+        $query = "
+            SELECT m.*, u.first_name, u.last_name, s.name as service_name, s.slug as service_slug
+            FROM meters m
+            JOIN users u ON m.user_id = u.id
+            JOIN services s ON m.service_id = s.id
+            WHERE 1=1
+        ";
+        
+        $params = [];
+        
+        if ($serviceSlug) {
+            $query .= " AND s.slug = ?";
+            $params[] = $serviceSlug;
+        }
+        
+        $query .= " ORDER BY m.created_at DESC";
+        
+        $stmt = $this->db->prepare($query);
+        $stmt->execute($params);
+        return $stmt->fetchAll(PDO::FETCH_ASSOC);
+    }
+
+    public function createMeter($data) {
+        $errors = [];
+        
+        if (empty($data['number'])) {
+            $errors[] = 'Meter number is required';
+        }
+        if (empty($data['user_id'])) {
+            $errors[] = 'User ID is required';
+        }
+        if (empty($data['service_id'])) {
+            $errors[] = 'Service ID is required';
+        }
+        
+        if (!empty($errors)) {
+            http_response_code(400);
+            return ['error' => implode(', ', $errors)];
+        }
+        
+        // Vérifier si le compteur existe déjà
+        $stmt = $this->db->prepare("SELECT id FROM meters WHERE number = ? AND service_id = ?");
+        $stmt->execute([$data['number'], $data['service_id']]);
+        if ($stmt->fetch()) {
+            http_response_code(400);
+            return ['error' => 'Meter number already exists for this service'];
+        }
+        
+        $stmt = $this->db->prepare("
+            INSERT INTO meters (number, user_id, service_id, status, created_at, updated_at) 
+            VALUES (?, ?, ?, 'Actif', NOW(), NOW())
+        ");
+        $stmt->execute([
+            $data['number'],
+            $data['user_id'],
+            $data['service_id']
+        ]);
+        
+        return ['success' => 'Meter created', 'id' => $this->db->lastInsertId()];
+    }
+
+    public function updateMeter($id, $data) {
+        if (!is_numeric($id) || $id <= 0) {
+            http_response_code(400);
+            return ['error' => 'Invalid meter ID'];
+        }
+        
+        $allowedFields = ['number', 'status'];
+        $updates = [];
+        $params = [];
+        
+        foreach ($allowedFields as $field) {
+            if (isset($data[$field])) {
+                $updates[] = "$field = ?";
+                $params[] = $data[$field];
+            }
+        }
+        
+        if (empty($updates)) {
+            http_response_code(400);
+            return ['error' => 'No valid fields to update'];
+        }
+        
+        $updates[] = "updated_at = NOW()";
+        $params[] = $id;
+        
+        $stmt = $this->db->prepare("UPDATE meters SET " . implode(', ', $updates) . " WHERE id = ?");
+        $stmt->execute($params);
+        
+        return ['success' => 'Meter updated'];
+    }
+
+    public function updateInvoiceStatus($id, $status) {
+        if (!is_numeric($id) || $id <= 0) {
+            http_response_code(400);
+            return ['error' => 'Invalid invoice ID'];
+        }
+        
+        $allowedStatuses = ['paid', 'unpaid'];
+        if (!in_array($status, $allowedStatuses)) {
+            http_response_code(400);
+            return ['error' => 'Invalid status. Must be: ' . implode(', ', $allowedStatuses)];
+        }
+        
+        $stmt = $this->db->prepare("UPDATE invoices SET status = ? WHERE id = ?");
+        $stmt->execute([$status, $id]);
+        
+        return ['success' => 'Invoice status updated'];
+    }
+
+    public function deleteMeter($id) {
+        if (!is_numeric($id) || $id <= 0) {
+            http_response_code(400);
+            return ['error' => 'Invalid meter ID'];
+        }
+        
+        $stmt = $this->db->prepare("DELETE FROM meters WHERE id = ?");
+        $stmt->execute([$id]);
+        
+        return ['success' => 'Meter deleted'];
+    }
+
+    public function deleteInvoice($id) {
+        if (!is_numeric($id) || $id <= 0) {
+            http_response_code(400);
+            return ['error' => 'Invalid invoice ID'];
+        }
+        
+        // Vérifier si la facture est déjà payée
+        $stmt = $this->db->prepare("SELECT status, payment_id FROM invoices WHERE id = ?");
+        $stmt->execute([$id]);
+        $invoice = $stmt->fetch();
+        
+        if (!$invoice) {
+            http_response_code(404);
+            return ['error' => 'Invoice not found'];
+        }
+        
+        if ($invoice['status'] === 'paid' && $invoice['payment_id']) {
+            http_response_code(400);
+            return ['error' => 'Cannot delete paid invoice'];
+        }
+        
+        $stmt = $this->db->prepare("DELETE FROM invoices WHERE id = ?");
+        $stmt->execute([$id]);
+        
+        return ['success' => 'Invoice deleted'];
+    }
+
+    private function generateSlug($name) {
+        return strtolower(trim(preg_replace('/[^A-Za-z0-9-]+/', '-', $name)));
+    }
+
+    // Dans Services.php - Ajouter cette méthode
+public function getDashboardStats() {
+    // Nombre total d'utilisateurs
+    $stmt = $this->db->query("SELECT COUNT(*) as total_users FROM users");
+    $totalUsers = $stmt->fetch()['total_users'];
+    
+    // Nombre total de services
+    $stmt = $this->db->query("SELECT COUNT(*) as total_services, SUM(is_active) as active_services FROM services");
+    $services = $stmt->fetch();
+    
+    // Statistiques des paiements
+    $stmt = $this->db->query("
+        SELECT 
+            COUNT(*) as total_payments,
+            SUM(CASE WHEN status = 'pending' THEN 1 ELSE 0 END) as pending_payments,
+            SUM(CASE WHEN status = 'completed' THEN amount ELSE 0 END) as total_revenue
+        FROM payments
+    ");
+    $payments = $stmt->fetch();
+    
+    return [
+        'totalUsers' => (int)$totalUsers,
+        'totalServices' => (int)$services['total_services'],
+        'activeServices' => (int)$services['active_services'],
+        'totalPayments' => (int)$payments['total_payments'],
+        'pendingPayments' => (int)$payments['pending_payments'],
+        'totalRevenue' => (float)$payments['total_revenue']
+    ];
+}
 }

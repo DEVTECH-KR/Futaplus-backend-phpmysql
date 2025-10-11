@@ -41,7 +41,11 @@ class PaymentsController {
                 break;
             case 'GET':
                 if ($path === '/payments') {
-                    echo json_encode($this->paymentsModel->getPaymentsForUser($userId));
+                    if ($isAdmin) {
+                        echo json_encode($this->paymentsModel->getAllPayments());
+                    } else {
+                        echo json_encode($this->paymentsModel->getPaymentsForUser($userId));
+                    }
                 } elseif (preg_match('/\/payment\/(\d+)/', $path, $matches)) {
                     echo json_encode($this->paymentsModel->getPayment($matches[1]));
                 } elseif (preg_match('/\/invoice\/(\d+)\/pdf/', $path, $matches)) {

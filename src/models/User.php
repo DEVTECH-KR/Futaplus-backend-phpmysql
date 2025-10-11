@@ -28,9 +28,25 @@ class User {
         if ($this->emailExists($data['email'])) {
             return ['error' => 'Email already exists'];
         }
+
+        // Déterminer le rôle (par défaut 'user')
+        $role = $data['role'] ?? 'client';
+        $allowedRoles = ['admin', 'agent', 'client'];
+        if (!in_array($role, $allowedRoles)) {
+            $role = 'client';
+        }
+    
         $hashedPassword = password_hash($data['password'], PASSWORD_DEFAULT);
-        $stmt = $this->db->prepare("INSERT INTO users (email, password, first_name, last_name, address, phone) VALUES (?, ?, ?, ?, ?, ?)");
-        $stmt->execute([$data['email'], $hashedPassword, $data['first_name'], $data['last_name'], $data['address'], $data['phone']]);
+        $stmt = $this->db->prepare("INSERT INTO users (email, password, first_name, last_name, address, phone, role) VALUES (?, ?, ?, ?, ?, ?, ?)");
+        $stmt->execute([
+            $data['email'], 
+            $hashedPassword, 
+            $data['first_name'], 
+            $data['last_name'], 
+            $data['address'], 
+            $data['phone'], 
+            $role
+        ]);
         return ['success' => 'User registered', 'id' => $this->db->lastInsertId()];
     }
 

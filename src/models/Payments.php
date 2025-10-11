@@ -20,6 +20,7 @@ class Payments {
     private function validatePaymentData($data) {
         $errors = [];
         $allowedMethods = ['Airtel Money','Orange Money','Lumicash','Cashtel','Autre'];
+        $allowedStatuses = ['completed', 'failed', 'pending'];
 
         if (empty($data['service_id']) || !is_numeric($data['service_id']) || $data['service_id'] <= 0) {
             $errors[] = 'Valid service ID is required';
@@ -43,88 +44,11 @@ class Payments {
         if (isset($data['plan']) && !is_string($data['plan'])) {
             $errors[] = 'Plan must be a string';
         }
-
+        if (empty($data['status']) || !in_array($data['status'], $allowedStatuses)) {
+            $errors[] = 'Status must be one of: ' . implode(', ', $allowedStatuses);
+        }
         return $errors;
     }
-
-    // Créer un paiement (utilisateur authentifié)
-    // public function createPayment($data) {
-    //     $errors = $this->validatePaymentData($data);
-    //     if (!empty($errors)) {
-    //         http_response_code(400);
-    //         return ['error' => implode(', ', $errors)];
-    //     }
-
-    //     // Vérifier si service_id existe et récupérer son type
-    //     $stmt = $this->db->prepare("SELECT id, type, plans FROM services WHERE id = ?");
-    //     $stmt->execute([$data['service_id']]);
-    //     $service = $stmt->fetch();
-    //     if (!$service) {
-    //         http_response_code(404);
-    //         return ['error' => 'Service not found'];
-    //     }
-
-    //     $token = null;
-    //     $totalAmount = 0;
-
-    //     if ($service['type'] === 'postpaid' && !empty($data['invoice_numbers'])) {
-    //         // Paiement postpaid (ex: Regideso)
-    //         foreach ($data['invoice_numbers'] as $invoiceId) {
-    //             $stmt = $this->db->prepare("SELECT id, amount FROM invoices WHERE id = ? AND service_id = ? AND status = 'unpaid'");
-    //             $stmt->execute([$invoiceId, $data['service_id']]);
-    //             $invoice = $stmt->fetch();
-    //             if (!$invoice) {
-    //                 http_response_code(404);
-    //                 return ['error' => "Invoice $invoiceId not found or already paid"];
-    //             }
-    //             $totalAmount += $invoice['amount'];
-    //         }
-    //     } elseif ($service['type'] === 'prepaid') {
-    //         // Paiement prepaid (ex: CashPower, Internet, TV)
-    //         $totalAmount = $data['amount'];
-    //         if (!empty($data['plan']) && $service['plans']) {
-    //             $plans = json_decode($service['plans'], true);
-    //             $selectedPlan = array_filter($plans, fn($p) => $p['name'] === $data['plan']);
-    //             if (empty($selectedPlan)) {
-    //                 http_response_code(400);
-    //                 return ['error' => 'Invalid plan selected'];
-    //             }
-    //             $totalAmount = reset($selectedPlan)['price'];
-    //         }
-    //         // Générer un token pour les services prepaid (ex: CashPower)
-    //         $token = $this->generateToken();
-    //     } else {
-    //         http_response_code(400);
-    //         return ['error' => 'Invalid payment type or missing invoice numbers'];
-    //     }
-
-    //     // Insérer le paiement
-    //     $stmt = $this->db->prepare("
-    //         INSERT INTO payments (user_id, service_id, invoice_number, amount, payment_method, phone_number, status, token, plan)
-    //         VALUES (?, ?, ?, ?, ?, ?, 'completed', ?, ?)
-    //     ");
-
-    //     $stmt->execute([
-    //         $data['user_id'],
-    //         $data['service_id'],
-    //         !empty($data['invoice_numbers']) ? implode(',', $data['invoice_numbers']) : null,
-    //         $totalAmount,
-    //         $data['payment_method'],
-    //         $data['phone_number'],
-    //         $token,
-    //         $data['plan'] ?? null
-    //     ]);
-
-    //     $paymentId = $this->db->lastInsertId();
-
-    //     // --- ⚡ Mettre à jour le token et le plan si c'est un service prepaid ---
-    //     if ($service['type'] === 'prepaid') {
-    //         $stmt = $this->db->prepare("UPDATE payments SET token = ?, plan = ? WHERE id = ?");
-    //         $stmt->execute([$token, $data['plan'] ?? null, $paymentId]);
-    //     }
-
-    //     return ['success' => 'Payment completed', 'id' => $paymentId, 'token' => $token];
-    // }
 
     public function createPayment($data) {
         // 1️⃣ Valider les données
@@ -134,6 +58,7 @@ class Payments {
             return ['error' => implode(', ', $errors)];
         }
     
+        $status = $data['status'] ?? 'pending';
         // 2️⃣ Vérifier si service_id existe
         $stmt = $this->db->prepare("SELECT id, name, type, plans FROM services WHERE id = ?");
         $stmt->execute([$data['service_id']]);
@@ -191,7 +116,7 @@ class Payments {
         // 5️⃣ Insérer le paiement
         $stmt = $this->db->prepare("
             INSERT INTO payments (user_id, service_id, invoice_number, amount, payment_method, phone_number, status, token, plan, pin) 
-            VALUES (?, ?, ?, ?, ?, ?, 'completed', ?, ?, ?)
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
         ");
         
         $invoiceNumber = !empty($data['invoice_numbers']) ? implode(',', $data['invoice_numbers']) : ('CP-' . time()); // Générer un numéro pour CashPower
@@ -203,6 +128,7 @@ class Payments {
             $totalAmount,
             $data['payment_method'],
             $data['phone_number'],
+            $status,
             $token,
             $selectedPlan['name'],
             $data['pin']
@@ -265,15 +191,32 @@ class Payments {
             http_response_code(400);
             return ['error' => 'Invalid payment ID'];
         }
-        if (empty($data['status']) || !in_array($data['status'], ['unpaid', 'paid', 'completed'])) {
+
+        $allowedStatuses = ['completed', 'failed', 'pending'];
+        if (empty($data['status']) || !in_array($data['status'], $allowedStatuses)) {
             http_response_code(400);
-            return ['error' => 'Invalid status. Must be unpaid, paid, or completed'];
+            return ['error' => 'Invalid status. Must be: ' . implode(', ', $allowedStatuses)];
         }
+
         $stmt = $this->db->prepare("UPDATE payments SET status = ? WHERE id = ?");
         $stmt->execute([$data['status'], $id]);
         return ['success' => 'Payment updated'];
     }
 
+    public function getAllPayments() {
+        $stmt = $this->db->prepare("
+            SELECT p.*, 
+                   u.first_name, u.last_name, u.email, u.phone, u.address,
+                   s.name AS service
+            FROM payments p
+            JOIN users u ON p.user_id = u.id
+            JOIN services s ON p.service_id = s.id
+            ORDER BY p.created_at DESC
+        ");
+        $stmt->execute();
+        return $stmt->fetchAll(PDO::FETCH_ASSOC);
+    }
+    
     // Supprimer un paiement (admin)
     public function deletePayment($id) {
         if (!is_numeric($id) || $id <= 0) {

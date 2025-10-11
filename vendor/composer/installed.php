@@ -1,13 +1,13 @@
 <?php return array(
     'root' => array(
         'name' => 'jsi/backend',
-        'pretty_version' => '1.0.0+no-version-set',
-        'version' => '1.0.0.0',
-        'reference' => null,
+        'pretty_version' => 'dev-main',
+        'version' => 'dev-main',
+        'reference' => 'de273c84f517658a7115b436164878d2d2b6eadb',
         'type' => 'project',
         'install_path' => __DIR__ . '/../../',
         'aliases' => array(),
-        'dev' => true,
+        'dev' => false,
     ),
     'versions' => array(
         'firebase/php-jwt' => array(
@@ -29,9 +29,9 @@
             'dev_requirement' => false,
         ),
         'jsi/backend' => array(
-            'pretty_version' => '1.0.0+no-version-set',
-            'version' => '1.0.0.0',
-            'reference' => null,
+            'pretty_version' => 'dev-main',
+            'version' => 'dev-main',
+            'reference' => 'de273c84f517658a7115b436164878d2d2b6eadb',
             'type' => 'project',
             'install_path' => __DIR__ . '/../../',
             'aliases' => array(),
@@ -227,9 +227,9 @@
             'dev_requirement' => false,
         ),
         'zircote/swagger-php' => array(
-            'pretty_version' => '5.4.0',
-            'version' => '5.4.0.0',
-            'reference' => 'e25c377ec04db4d2b91186e2debaa1fb135f5cc5',
+            'pretty_version' => '5.4.2',
+            'version' => '5.4.2.0',
+            'reference' => '4f6bac8bdb9e762c6a4de12ef62160d4e5a17caa',
             'type' => 'library',
             'install_path' => __DIR__ . '/../zircote/swagger-php',
             'aliases' => array(),
