@@ -9041,3 +9041,535 @@ VerifyToken - Token decoded: {
     "iat": 1760171435,
     "exp": 1760257835
 }
+Method: GET, Path: /user/2
+VerifyToken - Token decoded: {
+    "iss": "http:\/\/localhost:8000",
+    "sub": 2,
+    "iat": 1760171435,
+    "exp": 1760257835
+}
+getUser called with id: 2
+getUser result for id 2: {
+    "id": 2,
+    "email": "devtechkarhagomba@gmail.com",
+    "first_name": "Baraka",
+    "last_name": "Alain",
+    "address": "Bujumbura, Kinama Gitega 13th street n\u00ba14",
+    "phone": "+25768050645",
+    "profile_image": "\/Uploads\/profiles\/user_2_1760169554.jpg",
+    "role": "admin",
+    "is_blocked": 0,
+    "preferences": null,
+    "created_at": "2025-10-09 17:51:31",
+    "updated_at": "2025-10-11 10:50:29"
+}
+Method: GET, Path: /user/2
+Method: GET, Path: /payments
+VerifyToken - Token decoded: {
+    "iss": "http:\/\/localhost:8000",
+    "sub": 2,
+    "iat": 1760171435,
+    "exp": 1760257835
+}
+getUser called with id: 2
+getUser result for id 2: {
+    "id": 2,
+    "email": "devtechkarhagomba@gmail.com",
+    "first_name": "Baraka",
+    "last_name": "Alain",
+    "address": "Bujumbura, Kinama Gitega 13th street n\u00ba14",
+    "phone": "+25768050645",
+    "profile_image": "\/Uploads\/profiles\/user_2_1760169554.jpg",
+    "role": "admin",
+    "is_blocked": 0,
+    "preferences": null,
+    "created_at": "2025-10-09 17:51:31",
+    "updated_at": "2025-10-11 10:50:29"
+}
+VerifyToken - Token decoded: {
+    "iss": "http:\/\/localhost:8000",
+    "sub": 2,
+    "iat": 1760171435,
+    "exp": 1760257835
+}
+Method: GET, Path: /users
+VerifyToken - Token decoded: {
+    "iss": "http:\/\/localhost:8000",
+    "sub": 2,
+    "iat": 1760171435,
+    "exp": 1760257835
+}
+Method: GET, Path: /services
+VerifyToken - Token decoded: {
+    "iss": "http:\/\/localhost:8000",
+    "sub": 2,
+    "iat": 1760171435,
+    "exp": 1760257835
+}
+Method: GET, Path: /invoices/admin
+VerifyToken - Token decoded: {
+    "iss": "http:\/\/localhost:8000",
+    "sub": 2,
+    "iat": 1760171435,
+    "exp": 1760257835
+}
+Method: GET, Path: /user/2
+VerifyToken - Token decoded: {
+    "iss": "http:\/\/localhost:8000",
+    "sub": 2,
+    "iat": 1760171435,
+    "exp": 1760257835
+}
+getUser called with id: 2
+getUser result for id 2: {
+    "id": 2,
+    "email": "devtechkarhagomba@gmail.com",
+    "first_name": "Baraka",
+    "last_name": "Alain",
+    "address": "Bujumbura, Kinama Gitega 13th street n\u00ba14",
+    "phone": "+25768050645",
+    "profile_image": "\/Uploads\/profiles\/user_2_1760169554.jpg",
+    "role": "admin",
+    "is_blocked": 0,
+    "preferences": null,
+    "created_at": "2025-10-09 17:51:31",
+    "updated_at": "2025-10-11 10:50:29"
+}
+Method: GET, Path: /invoices/admin
+VerifyToken - Token decoded: {
+    "iss": "http:\/\/localhost:8000",
+    "sub": 2,
+    "iat": 1760171435,
+    "exp": 1760257835
+}
+Method: GET, Path: /invoices/admin
+VerifyToken - Token decoded: {
+    "iss": "http:\/\/localhost:8000",
+    "sub": 2,
+    "iat": 1760171435,
+    "exp": 1760257835
+}
+Method: GET, Path: /user/2
+VerifyToken - Token decoded: {
+    "iss": "http:\/\/localhost:8000",
+    "sub": 2,
+    "iat": 1760171435,
+    "exp": 1760257835
+}
+getUser called with id: 2
+getUser result for id 2: {
+    "id": 2,
+    "email": "devtechkarhagomba@gmail.com",
+    "first_name": "Baraka",
+    "last_name": "Alain",
+    "address": "Bujumbura, Kinama Gitega 13th street n\u00ba14",
+    "phone": "+25768050645",
+    "profile_image": "\/Uploads\/profiles\/user_2_1760169554.jpg",
+    "role": "admin",
+    "is_blocked": 0,
+    "preferences": null,
+    "created_at": "2025-10-09 17:51:31",
+    "updated_at": "2025-10-11 10:50:29"
+}
+Method: GET, Path: /invoices/admin
+VerifyToken - Token decoded: {
+    "iss": "http:\/\/localhost:8000",
+    "sub": 2,
+    "iat": 1760171435,
+    "exp": 1760257835
+}
+Method: GET, Path: /user/2
+VerifyToken - Token decoded: {
+    "iss": "http:\/\/localhost:8000",
+    "sub": 2,
+    "iat": 1760171435,
+    "exp": 1760257835
+}
+getUser called with id: 2
+getUser result for id 2: {
+    "id": 2,
+    "email": "devtechkarhagomba@gmail.com",
+    "first_name": "Baraka",
+    "last_name": "Alain",
+    "address": "Bujumbura, Kinama Gitega 13th street n\u00ba14",
+    "phone": "+25768050645",
+    "profile_image": "\/Uploads\/profiles\/user_2_1760169554.jpg",
+    "role": "admin",
+    "is_blocked": 0,
+    "preferences": null,
+    "created_at": "2025-10-09 17:51:31",
+    "updated_at": "2025-10-11 10:50:29"
+}
+Method: GET, Path: /invoices/admin
+VerifyToken - Token decoded: {
+    "iss": "http:\/\/localhost:8000",
+    "sub": 2,
+    "iat": 1760171435,
+    "exp": 1760257835
+}
+Method: GET, Path: /user/2
+VerifyToken - Token decoded: {
+    "iss": "http:\/\/localhost:8000",
+    "sub": 2,
+    "iat": 1760171435,
+    "exp": 1760257835
+}
+getUser called with id: 2
+getUser result for id 2: {
+    "id": 2,
+    "email": "devtechkarhagomba@gmail.com",
+    "first_name": "Baraka",
+    "last_name": "Alain",
+    "address": "Bujumbura, Kinama Gitega 13th street n\u00ba14",
+    "phone": "+25768050645",
+    "profile_image": "\/Uploads\/profiles\/user_2_1760169554.jpg",
+    "role": "admin",
+    "is_blocked": 0,
+    "preferences": null,
+    "created_at": "2025-10-09 17:51:31",
+    "updated_at": "2025-10-11 10:50:29"
+}
+Method: GET, Path: /invoices/admin
+VerifyToken - Token decoded: {
+    "iss": "http:\/\/localhost:8000",
+    "sub": 2,
+    "iat": 1760171435,
+    "exp": 1760257835
+}
+Method: GET, Path: /user/2
+VerifyToken - Token decoded: {
+    "iss": "http:\/\/localhost:8000",
+    "sub": 2,
+    "iat": 1760171435,
+    "exp": 1760257835
+}
+getUser called with id: 2
+getUser result for id 2: {
+    "id": 2,
+    "email": "devtechkarhagomba@gmail.com",
+    "first_name": "Baraka",
+    "last_name": "Alain",
+    "address": "Bujumbura, Kinama Gitega 13th street n\u00ba14",
+    "phone": "+25768050645",
+    "profile_image": "\/Uploads\/profiles\/user_2_1760169554.jpg",
+    "role": "admin",
+    "is_blocked": 0,
+    "preferences": null,
+    "created_at": "2025-10-09 17:51:31",
+    "updated_at": "2025-10-11 10:50:29"
+}
+Method: GET, Path: /invoices/admin
+VerifyToken - Token decoded: {
+    "iss": "http:\/\/localhost:8000",
+    "sub": 2,
+    "iat": 1760171435,
+    "exp": 1760257835
+}
+Method: GET, Path: /user/2
+Method: GET, Path: /payments
+VerifyToken - Token decoded: {
+    "iss": "http:\/\/localhost:8000",
+    "sub": 2,
+    "iat": 1760171435,
+    "exp": 1760257835
+}
+getUser called with id: 2
+getUser result for id 2: {
+    "id": 2,
+    "email": "devtechkarhagomba@gmail.com",
+    "first_name": "Baraka",
+    "last_name": "Alain",
+    "address": "Bujumbura, Kinama Gitega 13th street n\u00ba14",
+    "phone": "+25768050645",
+    "profile_image": "\/Uploads\/profiles\/user_2_1760169554.jpg",
+    "role": "admin",
+    "is_blocked": 0,
+    "preferences": null,
+    "created_at": "2025-10-09 17:51:31",
+    "updated_at": "2025-10-11 10:50:29"
+}
+VerifyToken - Token decoded: {
+    "iss": "http:\/\/localhost:8000",
+    "sub": 2,
+    "iat": 1760171435,
+    "exp": 1760257835
+}
+Method: GET, Path: /users
+VerifyToken - Token decoded: {
+    "iss": "http:\/\/localhost:8000",
+    "sub": 2,
+    "iat": 1760171435,
+    "exp": 1760257835
+}
+Method: GET, Path: /services
+VerifyToken - Token decoded: {
+    "iss": "http:\/\/localhost:8000",
+    "sub": 2,
+    "iat": 1760171435,
+    "exp": 1760257835
+}
+Method: GET, Path: /users
+VerifyToken - Token decoded: {
+    "iss": "http:\/\/localhost:8000",
+    "sub": 2,
+    "iat": 1760171435,
+    "exp": 1760257835
+}
+Method: GET, Path: /payments
+VerifyToken - Token decoded: {
+    "iss": "http:\/\/localhost:8000",
+    "sub": 2,
+    "iat": 1760171435,
+    "exp": 1760257835
+}
+VerifyToken - Token decoded: {
+    "iss": "http:\/\/localhost:8000",
+    "sub": 2,
+    "iat": 1760171435,
+    "exp": 1760257835
+}
+getUser result for id 2: {
+    "id": 2,
+    "email": "devtechkarhagomba@gmail.com",
+    "first_name": "Baraka",
+    "last_name": "Alain",
+    "address": "Bujumbura, Kinama Gitega 13th street n\u00ba14",
+    "phone": "+25768050645",
+    "profile_image": "\/Uploads\/profiles\/user_2_1760169554.jpg",
+    "role": "admin",
+    "is_blocked": 0,
+    "preferences": null,
+    "created_at": "2025-10-09 17:51:31",
+    "updated_at": "2025-10-11 10:50:29"
+}
+Method: GET, Path: /users
+VerifyToken - Token decoded: {
+    "iss": "http:\/\/localhost:8000",
+    "sub": 2,
+    "iat": 1760171435,
+    "exp": 1760257835
+}
+Method: GET, Path: /services
+VerifyToken - Token decoded: {
+    "iss": "http:\/\/localhost:8000",
+    "sub": 2,
+    "iat": 1760171435,
+    "exp": 1760257835
+}
+Method: GET, Path: /invoices/admin
+VerifyToken - Token decoded: {
+    "iss": "http:\/\/localhost:8000",
+    "sub": 2,
+    "iat": 1760171435,
+    "exp": 1760257835
+}
+Method: GET, Path: /payments
+VerifyToken - Token decoded: {
+    "iss": "http:\/\/localhost:8000",
+    "sub": 2,
+    "iat": 1760171435,
+    "exp": 1760257835
+}
+getUser called with id: 2
+getUser result for id 2: {
+    "id": 2,
+    "email": "devtechkarhagomba@gmail.com",
+    "first_name": "Baraka",
+    "last_name": "Alain",
+    "address": "Bujumbura, Kinama Gitega 13th street n\u00ba14",
+    "phone": "+25768050645",
+    "profile_image": "\/Uploads\/profiles\/user_2_1760169554.jpg",
+    "role": "admin",
+    "is_blocked": 0,
+    "preferences": null,
+    "created_at": "2025-10-09 17:51:31",
+    "updated_at": "2025-10-11 10:50:29"
+}
+Method: GET, Path: /users
+VerifyToken - Token decoded: {
+    "iss": "http:\/\/localhost:8000",
+    "sub": 2,
+    "iat": 1760171435,
+    "exp": 1760257835
+}
+Method: GET, Path: /services
+VerifyToken - Token decoded: {
+    "iss": "http:\/\/localhost:8000",
+    "sub": 2,
+    "iat": 1760171435,
+    "exp": 1760257835
+}
+Method: GET, Path: /payments
+VerifyToken - Token decoded: {
+    "iss": "http:\/\/localhost:8000",
+    "sub": 2,
+    "iat": 1760171435,
+    "exp": 1760257835
+}
+Method: GET, Path: /user/2
+s
+VerifyToken - Token decoded: {
+    "iss": "http:\/\/localhost:8000",
+    "sub": 2,
+    "iat": 1760171435,
+    "exp": 1760257835
+}
+getUser called with id: 2
+getUser result for id 2: {
+    "id": 2,
+    "email": "devtechkarhagomba@gmail.com",
+    "first_name": "Baraka",
+    "last_name": "Alain",
+    "address": "Bujumbura, Kinama Gitega 13th street n\u00ba14",
+    "phone": "+25768050645",
+    "profile_image": "\/Uploads\/profiles\/user_2_1760169554.jpg",
+    "role": "admin",
+    "is_blocked": 0,
+    "preferences": null,
+    "created_at": "2025-10-09 17:51:31",
+    "updated_at": "2025-10-11 10:50:29"
+}
+Method: GET, Path: /users
+VerifyToken - Token decoded: {
+    "iss": "http:\/\/localhost:8000",
+    "sub": 2,
+    "iat": 1760171435,
+    "exp": 1760257835
+}
+Method: GET, Path: /services
+VerifyToken - Token decoded: {
+    "iss": "http:\/\/localhost:8000",
+    "sub": 2,
+    "iat": 1760171435,
+    "exp": 1760257835
+}
+Method: GET, Path: /meters
+Method: GET, Path: /users
+Method: GET, Path: /services
+VerifyToken - Token decoded: {
+    "iss": "http:\/\/localhost:8000",
+    "sub": 2,
+    "iat": 1760171435,
+    "exp": 1760257835
+}
+VerifyToken - Token decoded: {
+    "iss": "http:\/\/localhost:8000",
+    "sub": 2,
+    "iat": 1760171435,
+    "exp": 1760257835
+}
+VerifyToken - Token decoded: {
+    "iss": "http:\/\/localhost:8000",
+    "sub": 2,
+    "iat": 1760171435,
+    "exp": 1760257835
+}
+Method: GET, Path: /payments
+VerifyToken - Token decoded: {
+    "iss": "http:\/\/localhost:8000",
+    "sub": 2,
+    "iat": 1760171435,
+    "exp": 1760257835
+}
+getUser called with id: 2
+getUser result for id 2: {
+    "id": 2,
+    "email": "devtechkarhagomba@gmail.com",
+    "first_name": "Baraka",
+    "last_name": "Alain",
+    "address": "Bujumbura, Kinama Gitega 13th street n\u00ba14",
+    "phone": "+25768050645",
+    "profile_image": "\/Uploads\/profiles\/user_2_1760169554.jpg",
+    "role": "admin",
+    "is_blocked": 0,
+    "preferences": null,
+    "created_at": "2025-10-09 17:51:31",
+    "updated_at": "2025-10-11 10:50:29"
+}
+VerifyToken - Token decoded: {
+    "iss": "http:\/\/localhost:8000",
+    "sub": 2,
+    "iat": 1760171435,
+    "exp": 1760257835
+}
+Method: GET, Path: /users
+VerifyToken - Token decoded: {
+    "iss": "http:\/\/localhost:8000",
+    "sub": 2,
+    "iat": 1760171435,
+    "exp": 1760257835
+}
+Method: GET, Path: /services
+VerifyToken - Token decoded: {
+    "iss": "http:\/\/localhost:8000",
+    "sub": 2,
+    "iat": 1760171435,
+    "exp": 1760257835
+}
+Method: POST, Path: /login
+Login - iat: 1760191778, exp: 1760278178
+Method: GET, Path: /user/3
+s
+VerifyToken - Token decoded: {
+    "iss": "http:\/\/localhost:8000",
+    "sub": 3,
+    "iat": 1760191778,
+    "exp": 1760278178
+}
+VerifyToken - Token decoded: {
+    "iss": "http:\/\/localhost:8000",
+    "sub": 3,
+    "iat": 1760191778,
+    "exp": 1760278178
+}
+getUser called with id: 3
+getUser result for id 3: {
+    "id": 3,
+    "email": "kamesherajean@gmail.com",
+    "first_name": "Jean",
+    "last_name": "Kameshera",
+    "address": "Carama",
+    "phone": "62213951",
+    "profile_image": null,
+    "role": "admin",
+    "is_blocked": 0,
+    "preferences": null,
+    "created_at": "2025-10-11 13:45:15",
+    "updated_at": "2025-10-11 13:48:51"
+}
+Method: GET, Path: /services
+VerifyToken - Token decoded: {
+    "iss": "http:\/\/localhost:8000",
+    "sub": 3,
+    "iat": 1760191778,
+    "exp": 1760278178
+}
+Method: GET, Path: /user/3
+s
+VerifyToken - Token decoded: {
+    "iss": "http:\/\/localhost:8000",
+    "sub": 3,
+    "iat": 1760191778,
+    "exp": 1760278178
+}
+getUser called with id: 3
+getUser result for id 3: {
+    "id": 3,
+    "email": "kamesherajean@gmail.com",
+    "first_name": "Jean",
+    "last_name": "Kameshera",
+    "address": "Carama",
+    "phone": "62213951",
+    "profile_image": null,
+    "role": "admin",
+    "is_blocked": 0,
+    "preferences": null,
+    "created_at": "2025-10-11 13:45:15",
+    "updated_at": "2025-10-11 13:48:51"
+}
+VerifyToken - Token decoded: {
+    "iss": "http:\/\/localhost:8000",
+    "sub": 3,
+    "iat": 1760191778,
+    "exp": 1760278178
+}

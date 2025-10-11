@@ -280,12 +280,6 @@ class Services {
         ");
         $stmt->execute();
         $invoices = $stmt->fetchAll(PDO::FETCH_ASSOC);
-        
-        // S'assurer que les montants sont bien des nombres
-        foreach ($invoices as &$invoice) {
-            $invoice['amount'] = floatval($invoice['amount']);
-        }
-        
         return $invoices;
     }
 
@@ -526,32 +520,32 @@ class Services {
     }
 
     // Dans Services.php - Ajouter cette méthode
-public function getDashboardStats() {
-    // Nombre total d'utilisateurs
-    $stmt = $this->db->query("SELECT COUNT(*) as total_users FROM users");
-    $totalUsers = $stmt->fetch()['total_users'];
-    
-    // Nombre total de services
-    $stmt = $this->db->query("SELECT COUNT(*) as total_services, SUM(is_active) as active_services FROM services");
-    $services = $stmt->fetch();
-    
-    // Statistiques des paiements
-    $stmt = $this->db->query("
-        SELECT 
-            COUNT(*) as total_payments,
-            SUM(CASE WHEN status = 'pending' THEN 1 ELSE 0 END) as pending_payments,
-            SUM(CASE WHEN status = 'completed' THEN amount ELSE 0 END) as total_revenue
-        FROM payments
-    ");
-    $payments = $stmt->fetch();
-    
-    return [
-        'totalUsers' => (int)$totalUsers,
-        'totalServices' => (int)$services['total_services'],
-        'activeServices' => (int)$services['active_services'],
-        'totalPayments' => (int)$payments['total_payments'],
-        'pendingPayments' => (int)$payments['pending_payments'],
-        'totalRevenue' => (float)$payments['total_revenue']
-    ];
-}
+    public function getDashboardStats() {
+        // Nombre total d'utilisateurs
+        $stmt = $this->db->query("SELECT COUNT(*) as total_users FROM users");
+        $totalUsers = $stmt->fetch()['total_users'];
+        
+        // Nombre total de services
+        $stmt = $this->db->query("SELECT COUNT(*) as total_services, SUM(is_active) as active_services FROM services");
+        $services = $stmt->fetch();
+        
+        // Statistiques des paiements
+        $stmt = $this->db->query("
+            SELECT 
+                COUNT(*) as total_payments,
+                SUM(CASE WHEN status = 'pending' THEN 1 ELSE 0 END) as pending_payments,
+                SUM(CASE WHEN status = 'completed' THEN amount ELSE 0 END) as total_revenue
+            FROM payments
+        ");
+        $payments = $stmt->fetch();
+        
+        return [
+            'totalUsers' => (int)$totalUsers,
+            'totalServices' => (int)$services['total_services'],
+            'activeServices' => (int)$services['active_services'],
+            'totalPayments' => (int)$payments['total_payments'],
+            'pendingPayments' => (int)$payments['pending_payments'],
+            'totalRevenue' => (float)$payments['total_revenue']
+        ];
+    }
 }
